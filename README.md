@@ -140,3 +140,121 @@ curl -s -X POST http://127.0.0.1:5000/api/chat \
 ## Base de datos de pedidos
 
 Todavía no existe conexión con una base de datos real de pedidos. El asistente solo puede responder de forma general. Ante una consulta concreta, como un número de pedido o un seguimiento, debe explicar esa limitación en lugar de simular que ha consultado la compra.
+
+## Práctica S14: equipos multiagente
+
+Esta sección no sustituye al chatbot web anterior. La práctica S14 compara un monoagente original con dos equipos que atienden las mismas seis consultas de CUDA Vez Más: uno con LangGraph y otro con CrewAI.
+
+### Objetivo y arquitectura
+
+El monoagente resuelve cada consulta en un único bucle con herramientas. LangGraph separa la clasificación, la atención especializada, las herramientas y, si se activa, la revisión y una corrección. CrewAI reparte el mismo trabajo entre agentes y tareas. La tienda, los prompts, la revisión, la seguridad, la configuración y la observabilidad están en `multiagent/` y no se atribuyen a un solo framework. La persistencia SQLite es específica de LangGraph.
+
+### Modelos, agentes y herramientas
+
+Por defecto, el clasificador y el revisor usan `claude-haiku-5-5`. El especialista usa `claude-opus-5-5`. El monoagente original usa `claude-opus-5-5`. Cada equipo puede consultar un pedido, buscar en las preguntas frecuentes y abrir una incidencia. El revisor es opcional y puede pedir como máximo una corrección. Las herramientas no consultan compras reales: dependen de los datos incluidos en el archivo original del profesor.
+
+### Python e instalación
+
+Hace falta Python 3.12.16. Desde la raíz del repositorio, en la terminal de WSL, crea el entorno con ese intérprete. Si `python3` ya es 3.12.16, puedes usarlo directamente:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -c 'import sys; assert sys.version.startswith("3.12.16"), sys.version'
+python -m pip install -r requirements-s14.txt
+```
+
+Si `python3` tiene otra versión, sustituye el primer comando por el ejecutable 3.12.16 del sistema, por ejemplo `python3.12 -m venv .venv`. Las dependencias directas quedan fijadas en `requirements-s14.txt`. No hace falta instalar paquetes adicionales para ejecutar la práctica.
+
+### Configuración segura
+
+No escribas claves en el código ni las subas al repositorio. Los equipos leen por defecto `$HOME/.config/thepower-cudavezmas/.env.s14`. Puedes indicar otro archivo con `CUDA_ENV_FILE`.
+
+Variables necesarias y opcionales, sin valores reales:
+
+```text
+ANTHROPIC_API_KEY
+ANTHROPIC_CLASSIFIER_MODEL
+ANTHROPIC_SPECIALIST_MODEL
+ANTHROPIC_REVIEWER_MODEL
+LANGFUSE_ENABLED
+LANGFUSE_PUBLIC_KEY
+LANGFUSE_SECRET_KEY
+LANGFUSE_HOST
+CUDA_ENV_FILE
+CUDA_ORIGINAL_FILE
+```
+
+Si omites los modelos, se usan los valores por defecto. `LANGFUSE_ENABLED` queda desactivado salvo que valga `true`, `1` o `yes`. El archivo `.env.example` de la raíz solo corresponde al chatbot web y no configura esta práctica.
+
+### Ejecución
+
+Desde la raíz, con el entorno activado:
+
+```bash
+python equipo_langgraph.py --json "Hola, ¿dónde está mi pedido 1234?"
+python equipo_crewai.py --json "Hola, ¿dónde está mi pedido 1234?"
+```
+
+Para activar el revisor:
+
+```bash
+python equipo_langgraph.py --revisor --json "Hola, ¿dónde está mi pedido 1234?"
+python equipo_crewai.py --revisor --json "Hola, ¿dónde está mi pedido 1234?"
+```
+
+La consulta es opcional. Si no se indica, ambos programas usan la consulta del pedido 1234.
+
+### Persistencia y recuperación
+
+Solo LangGraph guarda checkpoints. `--thread-id` y `--db` exigen `--persistir`. La recuperación no admite opciones de ejecución y no vuelve a llamar a los modelos:
+
+```bash
+python equipo_langgraph.py --persistir --thread-id s14-ejemplo --db checkpoints/ejemplo.sqlite --json "Hola, ¿dónde está mi pedido 1234?"
+python equipo_langgraph.py --recuperar s14-ejemplo --db checkpoints/ejemplo.sqlite
+```
+
+Las demostraciones ya conservadas usan `checkpoints/s14_demostracion.sqlite` con el hilo `s14-demo-C02` y `checkpoints/s14_demostracion_v2.sqlite` con `s14-demo-C02-v2`. Esas bases están excluidas del repositorio. Solo deben abrirse archivos SQLite de confianza.
+
+### Langfuse
+
+La observabilidad es opcional. Para intentar una exportación remota, activa `LANGFUSE_ENABLED` y define la clave pública, la clave secreta y el host. No definas `OTEL_SDK_DISABLED=true` si quieres exportar. `CREWAI_DISABLE_TELEMETRY=true` desactiva la telemetría propia de CrewAI, no la integración de la práctica. La recepción remota de ambos frameworks fue confirmada visualmente, pero los JSON de ejecución conservan `exportacion_confirmada` en false y la integridad completa de todas las observaciones no se verificó automáticamente.
+
+### Reintentos y errores
+
+Cada cliente espera como máximo 90 segundos y admite un reintento. Los errores de proveedor se clasifican como tiempo de espera, conexión, configuración, permanente, transitorio o desconocido, sin mostrar detalles internos. Si el flujo no puede completarse con garantías, la respuesta segura no inventa operaciones. Un rechazo del revisor se conserva como error funcional y no se convierte en una respuesta correcta.
+
+### Pruebas offline
+
+Para ejecutar la suite sin conexiones externas:
+
+```bash
+export OTEL_SDK_DISABLED=true
+export CREWAI_DISABLE_TELEMETRY=true
+export LANGFUSE_ENABLED=false
+unset ANTHROPIC_API_KEY CUDA_ENV_FILE
+unset LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY LANGFUSE_HOST
+python -m pytest -q --tb=short --disable-warnings tests/
+```
+
+La regresión final registrada es de 476 pruebas superadas, 1277 warnings, cero fallos y 46,79 segundos. Este cierre documental no vuelve a ejecutarla.
+
+### Evidencias y comparativa
+
+La comparativa definitiva está en [comparativa.md](comparativa.md). El cierre aprobado está en [evidencias/s14/cierre/resumen_final.json](evidencias/s14/cierre/resumen_final.json). Las mediciones originales permanecen en:
+
+- `evidencias/s14/baseline/resultados.json`
+- `evidencias/s14/langgraph/desarrollo/resultados.json`
+- `evidencias/s14/langgraph/final/resultados_consolidados.json`
+- `evidencias/s14/crewai/desarrollo/resultados.json`
+- `evidencias/s14/crewai/final/resultados.json`
+
+Los scripts `scripts/evaluar_monoagente.py`, `scripts/evaluar_langgraph.py` y `scripts/evaluar_crewai.py` rechazan sobrescribir una evidencia existente. No repitas las consultas ya evaluadas.
+
+### Archivo original del profesor
+
+`multiagent/tienda.py` carga `referencias/s14/agente_cuda.py`. Esa carpeta está ignorada por Git, así que el archivo debe colocarse manualmente en esa ruta antes de ejecutar los equipos. Si se guarda en otro lugar, indica su ruta con `CUDA_ORIGINAL_FILE`.
+
+### Limitaciones
+
+La comparación usa seis consultas por configuración. La caché benefició a CrewAI y no apareció en LangGraph, así que el coste no mide solo el framework. La tarifa histórica del monoagente procede del enunciado y no está verificada. LangGraph y CrewAI registraron rechazos del revisor. El resultado consolidado de LangGraph combina consultas anteriores y posteriores a la corrección de una observación duplicada. La valoración humana aprobada es 4/6 para el monoagente, 4/6 para LangGraph y 5/6 para CrewAI. La elección definitiva para este caso es CrewAI.

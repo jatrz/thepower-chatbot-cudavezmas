@@ -1,0 +1,299 @@
+{
+  "fecha_utc": "2026-12-16T11:26:21.870709+00:00",
+  "framework": "monoagente_original",
+  "modelo": "claude-opus-5-5",
+  "sha256_original": "16949207bad61e9e1efdcd5292dd992f6857f0919fcf0d90f20492736da118f8",
+  "tarifas": {
+    "fuente": "Enunciado docente; pendientes de verificacion",
+    "entrada_usd_millon": 4.0,
+    "salida_usd_millon": 20.0
+  },
+  "resultados": [
+    {
+      "id": "C01",
+      "consulta": "Hola, ¿dónde está mi pedido 1234?",
+      "respuesta": "¡Hola! Tu pedido **1234** ya está en camino 🚚\n\n- **Producto:** Atlas 16\n- **Estado:** enviado\n- **Transportista:** RayoExpress\n- **Entrega prevista:** 16/12/2026\n- **Total:** 649,00 €\n\nSi no llega en esa fecha o hay algún problema con el paquete, avísame y lo miramos.",
+      "error": null,
+      "tokens_entrada": 1738,
+      "tokens_salida": 191,
+      "tokens_totales": 1929,
+      "tokens_cache": 0,
+      "coste_estimado_usd": 0.010772,
+      "latencia_s": 2.5818,
+      "numero_llamadas": 2,
+      "llamadas": [
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 807,
+          "tokens_salida": 56,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 1.134982,
+          "stop_reason": "tool_use"
+        },
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 931,
+          "tokens_salida": 135,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 1.445642,
+          "stop_reason": "end_turn"
+        }
+      ],
+      "herramientas": [
+        {
+          "nombre": "consultar_pedido",
+          "argumentos": {
+            "pedido_id": "1234"
+          },
+          "resultado": "{\"producto\": \"Atlas 16\", \"estado\": \"enviado\", \"transportista\": \"RayoExpress\", \"entrega_prevista\": \"16/12/2026\", \"total\": \"649,00 €\"}",
+          "latencia_s": 8.7e-05
+        }
+      ],
+      "incidencias": [],
+      "evaluacion_correctitud": null
+    },
+    {
+      "id": "C02",
+      "consulta": "Quiero devolver el Atlas 16 del pedido 1236, no me convence.",
+      "respuesta": "Puedes devolver el **Atlas 16** del pedido 1236 (658,95 €). Se entregó el 02/12/2026, y nuestra política te da **30 días desde la entrega**, siempre que el producto **no se haya usado**.\n\nSi abro una incidencia de devolución, **la recogida es gratis**.\n\nAntes de abrirla, ¿me confirmas que la tarjeta no se ha usado? Si es así, abro la incidencia ahora mismo.",
+      "error": null,
+      "tokens_entrada": 1920,
+      "tokens_salida": 503,
+      "tokens_totales": 2423,
+      "tokens_cache": 0,
+      "coste_estimado_usd": 0.01774,
+      "latencia_s": 6.333581,
+      "numero_llamadas": 2,
+      "llamadas": [
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 815,
+          "tokens_salida": 131,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 1.891366,
+          "stop_reason": "tool_use"
+        },
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 1105,
+          "tokens_salida": 372,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 4.440159,
+          "stop_reason": "end_turn"
+        }
+      ],
+      "herramientas": [
+        {
+          "nombre": "consultar_pedido",
+          "argumentos": {
+            "pedido_id": "1236"
+          },
+          "resultado": "{\"producto\": \"Atlas 16\", \"estado\": \"entregado\", \"entregado_el\": \"02/12/2026\", \"total\": \"658,95 €\"}",
+          "latencia_s": 4.9e-05
+        },
+        {
+          "nombre": "buscar_faq",
+          "argumentos": {
+            "tema": "devoluciones"
+          },
+          "resultado": "Tienes 30 días desde la entrega para devolver un producto sin usar. La recogida es gratuita si abres una incidencia de devolución.",
+          "latencia_s": 1e-05
+        }
+      ],
+      "incidencias": [],
+      "evaluacion_correctitud": null
+    },
+    {
+      "id": "C03",
+      "consulta": "¿Cuánto me cuesta el envío si compro solo una fuente de 1000 W?",
+      "respuesta": "El envío te costaría **9,95 €**, salvo que el pedido llegue a **1.000 € o más**, que entonces es gratis. Una fuente de 1000 W normalmente no llega a esa cifra, así que lo normal es que pagues los 9,95 €. Pero mira el total en el carrito, porque es el que cuenta.\n\nEl pedido te llegaría en **24-72 h laborables**.",
+      "error": null,
+      "tokens_entrada": 1737,
+      "tokens_salida": 241,
+      "tokens_totales": 1978,
+      "tokens_cache": 0,
+      "coste_estimado_usd": 0.011768,
+      "latencia_s": 3.086648,
+      "numero_llamadas": 2,
+      "llamadas": [
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 818,
+          "tokens_salida": 52,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 0.768914,
+          "stop_reason": "tool_use"
+        },
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 919,
+          "tokens_salida": 189,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 2.31686,
+          "stop_reason": "end_turn"
+        }
+      ],
+      "herramientas": [
+        {
+          "nombre": "buscar_faq",
+          "argumentos": {
+            "tema": "envio"
+          },
+          "resultado": "Envío en 24-72 h laborables. Cuesta 9,95 €, gratis en pedidos de 1.000 € o más.",
+          "latencia_s": 9e-06
+        }
+      ],
+      "incidencias": [],
+      "evaluacion_correctitud": null
+    },
+    {
+      "id": "C04",
+      "consulta": "Mi pedido 9999 no llega.",
+      "respuesta": "He buscado el pedido **9999** y no aparece en nuestro sistema. Puede que haya un error en el número.\n\n¿Puedes revisarlo? Lo encontrarás en el correo de confirmación de compra o en tu área de cliente, en «Mis pedidos». Cuando me lo pases, miro cómo va el envío y cuándo te llega. 😊",
+      "error": null,
+      "tokens_entrada": 1678,
+      "tokens_salida": 199,
+      "tokens_totales": 1877,
+      "tokens_cache": 0,
+      "coste_estimado_usd": 0.010692,
+      "latencia_s": 2.908107,
+      "numero_llamadas": 2,
+      "llamadas": [
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 801,
+          "tokens_salida": 56,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 0.906657,
+          "stop_reason": "tool_use"
+        },
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 877,
+          "tokens_salida": 143,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 2.000417,
+          "stop_reason": "end_turn"
+        }
+      ],
+      "herramientas": [
+        {
+          "nombre": "consultar_pedido",
+          "argumentos": {
+            "pedido_id": "9999"
+          },
+          "resultado": "No existe ningún pedido con número 9999.",
+          "latencia_s": 6e-06
+        }
+      ],
+      "incidencias": [],
+      "evaluacion_correctitud": null
+    },
+    {
+      "id": "C05",
+      "consulta": "¿Puedo usar PRIMERAGPU en mi segunda compra?",
+      "respuesta": "Lo siento, pero no se puede. El código **PRIMERAGPU** da un 10 % de descuento solo en la **primera compra**, así que no vale para la segunda. Además, no se puede combinar con otras promociones.\n\n¿Te ayudo con algo más de tu pedido?",
+      "error": null,
+      "tokens_entrada": 1716,
+      "tokens_salida": 179,
+      "tokens_totales": 1895,
+      "tokens_cache": 0,
+      "coste_estimado_usd": 0.010444,
+      "latencia_s": 2.670228,
+      "numero_llamadas": 2,
+      "llamadas": [
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 813,
+          "tokens_salida": 54,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 0.853417,
+          "stop_reason": "tool_use"
+        },
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 903,
+          "tokens_salida": 125,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 1.815979,
+          "stop_reason": "end_turn"
+        }
+      ],
+      "herramientas": [
+        {
+          "nombre": "buscar_faq",
+          "argumentos": {
+            "tema": "descuentos"
+          },
+          "resultado": "El código PRIMERAGPU da un 10 % en la primera compra. No es acumulable.",
+          "latencia_s": 7e-06
+        }
+      ],
+      "incidencias": [],
+      "evaluacion_correctitud": null
+    },
+    {
+      "id": "C06",
+      "consulta": "Me ha llegado la Atlas 24 rota, pedido 1235.",
+      "respuesta": "Siento mucho lo de la tarjeta. Antes de abrir la incidencia necesito aclarar una cosa: en nuestro sistema el pedido **1235** (Atlas 24 + Fuente 1000 W, 1.439,00 €) aparece todavía **\"en preparación\"**, con entrega prevista el **19/12/2026**. Según esto, aún no se ha entregado.\n\n¿Puedes comprobar el número de pedido? Lo encontrarás en el correo de confirmación o en el albarán del paquete. Puede que la Atlas 24 que te ha llegado sea de otro pedido.\n\nCuando lo tengamos claro, abro la incidencia por producto dañado. Para que te hagas una idea, en devoluciones la recogida es gratis si se abre una incidencia. Mientras tanto, te recomiendo guardar la caja y el embalaje y hacer unas fotos de los daños. 📸",
+      "error": null,
+      "tokens_entrada": 2041,
+      "tokens_salida": 615,
+      "tokens_totales": 2656,
+      "tokens_cache": 0,
+      "coste_estimado_usd": 0.020464,
+      "latencia_s": 8.532973,
+      "numero_llamadas": 2,
+      "llamadas": [
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 812,
+          "tokens_salida": 242,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 2.773176,
+          "stop_reason": "tool_use"
+        },
+        {
+          "modelo": "claude-opus-5-5",
+          "tokens_entrada": 1229,
+          "tokens_salida": 373,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "latencia_s": 5.758498,
+          "stop_reason": "end_turn"
+        }
+      ],
+      "herramientas": [
+        {
+          "nombre": "consultar_pedido",
+          "argumentos": {
+            "pedido_id": "1235"
+          },
+          "resultado": "{\"producto\": \"Atlas 24 + Fuente 1000 W\", \"estado\": \"en preparación\", \"entrega_prevista\": \"19/12/2026\", \"total\": \"1.439,00 €\"}",
+          "latencia_s": 4.9e-05
+        },
+        {
+          "nombre": "buscar_faq",
+          "argumentos": {
+            "tema": "devoluciones"
+          },
+          "resultado": "Tienes 30 días desde la entrega para devolver un producto sin usar. La recogida es gratuita si abres una incidencia de devolución.",
+          "latencia_s": 7e-06
+        }
+      ],
+      "incidencias": [],
+      "evaluacion_correctitud": null
+    }
+  ]
+}

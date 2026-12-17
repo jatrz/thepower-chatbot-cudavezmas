@@ -1,0 +1,26 @@
+{
+  "fecha_verificacion": "2026-12-16",
+  "fuente": "https://platform.claude.com/docs/es/build-with-claude/prompt-caching",
+  "moneda": "USD",
+  "unidad": "millón de tokens",
+  "modalidad": "API estándar",
+  "ttl_cache_segundos": 300,
+  "modelos": {
+    "claude-haiku-5-5": {
+      "entrada": 0.10,
+      "salida": 0.50,
+      "lectura_cache": 0.01,
+      "escritura_cache_5m": 0.125,
+      "escritura_cache_1h": 0.20,
+      "max_tokens_prompt_tarifa": 100000
+    },
+    "claude-opus-5-5": {
+      "entrada": 4.00,
+      "salida": 20.00,
+      "lectura_cache": 0.20,
+      "escritura_cache_5m": 5.00,
+      "escritura_cache_1h": 8.00
+    }
+  },
+  "nota": "Costes estimados, no facturados. TTL de cinco minutos inferido del cache_control ephemeral sin TTL explicito. No contempla impuestos ni descuentos adicionales."
+}

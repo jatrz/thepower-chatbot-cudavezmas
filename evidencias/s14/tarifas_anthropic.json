@@ -1,0 +1,19 @@
+{
+  "fecha_verificacion": "2026-12-16",
+  "fuente": "https://platform.claude.com/docs/es/about-claude/pricing",
+  "moneda": "USD",
+  "unidad": "millón de tokens",
+  "modalidad": "API estándar",
+  "modelos": {
+    "claude-haiku-5-5": {
+      "entrada": 0.10,
+      "salida": 0.50,
+      "max_tokens_prompt_tarifa": 100000
+    },
+    "claude-opus-5-5": {
+      "entrada": 4.00,
+      "salida": 20.00
+    }
+  },
+  "nota": "Costes estimados a partir del uso registrado. No equivalen a una factura. La evaluación actual no contempla descuentos ni tarifas de caché."
+}

@@ -1,0 +1,42 @@
+{
+  "documento": "cierre_documental_s14",
+  "fecha": "2026-12-17",
+  "practica": "CUDA Vez Mas S14",
+  "eleccion_definitiva": "crewai",
+  "validacion_semantica_humana": {
+    "estado": "aprobada",
+    "monoagente": "4/6",
+    "langgraph": "4/6",
+    "crewai": "5/6"
+  },
+  "facilidad_depuracion": {
+    "monoagente": "3/5",
+    "langgraph": "5/5",
+    "crewai": "4/5"
+  },
+  "regresion_final": {
+    "superadas": 476,
+    "fallos": 0,
+    "warnings": 1277,
+    "duracion_segundos": 46.79,
+    "reejecutada_en_este_cierre": false
+  },
+  "observabilidad": {
+    "recepcion_remota_langgraph": "confirmada_visualmente_por_el_alumno",
+    "recepcion_remota_crewai": "confirmada_visualmente_por_el_alumno",
+    "integridad_completa_observaciones": "no_verificada_automaticamente",
+    "exportacion_confirmada_en_ejecuciones": "no_modificada"
+  },
+  "fuentes_experimentales_intactas": [
+    "evidencias/s14/baseline/resultados.json",
+    "evidencias/s14/langgraph/desarrollo/resultados.json",
+    "evidencias/s14/langgraph/final/resultados.json",
+    "evidencias/s14/langgraph/final/resultados_consolidados.json",
+    "evidencias/s14/crewai/desarrollo/resultados.json",
+    "evidencias/s14/crewai/final/resultados.json",
+    "evidencias/s14/observabilidad/resumen_observabilidad.json",
+    "evidencias/s14/robustez/resumen_robustez.json",
+    "evidencias/s14/langgraph/persistencia/resumen.json"
+  ],
+  "comparativa": "comparativa.md"
+}

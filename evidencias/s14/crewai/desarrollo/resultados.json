@@ -1,0 +1,594 @@
+{
+  "framework": "crewai",
+  "fase": "desarrollo",
+  "fecha_utc": "2026-12-16T15:46:37.436725+00:00",
+  "agentes": 2,
+  "revisor": false,
+  "checkpoint": false,
+  "langfuse": false,
+  "cache_herramientas": false,
+  "cache_prompts": "nativa del proveedor",
+  "ttl_cache_estimado_s": 300,
+  "configuracion": {
+    "clasificador": "claude-haiku-5-5",
+    "especialista": "claude-opus-5-5",
+    "max_iter_clasificador": 2,
+    "max_iter_especialista": 7,
+    "max_retries": 1
+  },
+  "sha256": {
+    "equipo_crewai.py": "fe9b9766368264e2868866bd44be98dd1f2dd68d98b5e5a4a40e1ee240f730d1",
+    "multiagent/prompts.py": "10543b0b2fff3978bb01aaedbc877392cfb4125d6cc221ae702d4e6718f07365",
+    "multiagent/tienda.py": "5a56ff86b7489b3a191acdf7785b6790e99ab21558799ca7c0c89ee020479695",
+    "multiagent/herramientas_crewai.py": "9896de9a5aa8b8876d61fec87573e5b351cddb13fff43ac62ba6783ee7404b6e",
+    "multiagent/metricas.py": "537789f0d31eb12b8d7f718dbdd06c47eace2a35eac7e579ef9e4734c84ecc2a",
+    "evidencias/s14/tarifas_anthropic_v2.json": "5002edfb8bac9ed00624eb27c41d6ca7cd25ee5625c8156e7ef1925a3aed117f"
+  },
+  "resultados": [
+    {
+      "framework": "crewai",
+      "consulta": "Hola, ¿dónde está mi pedido 1234?",
+      "categoria": "pedido",
+      "clasificacion_valida": true,
+      "fallback_aplicado": false,
+      "respuesta": "¡Hola! He comprobado tu pedido 1234 y ya está en camino:\n\n- **Producto:** Atlas 16\n- **Estado:** enviado\n- **Transportista:** RayoExpress\n- **Entrega prevista:** 16/12/2026\n\nSi llega esa fecha y aún no lo tienes, escríbenos y lo revisamos contigo.",
+      "herramientas": [
+        {
+          "nombre": "consultar_pedido",
+          "argumentos": {
+            "pedido_id": "1234"
+          },
+          "resultado": "{\"producto\": \"Atlas 16\", \"estado\": \"enviado\", \"transportista\": \"RayoExpress\", \"entrega_prevista\": \"16/12/2026\", \"total\": \"649,00 €\"}",
+          "error": null,
+          "latencia_s": 0.000167
+        }
+      ],
+      "incidencias": [],
+      "uso_modelos": {
+        "claude-haiku-5-5": {
+          "total_tokens": 431,
+          "prompt_tokens": 426,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 5,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        },
+        "claude-opus-5-5": {
+          "total_tokens": 3087,
+          "prompt_tokens": 2906,
+          "cached_prompt_tokens": 1387,
+          "completion_tokens": 181,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 1387,
+          "successful_requests": 2
+        }
+      },
+      "latencia_s": 6.825209,
+      "error": null,
+      "metricas_error": null,
+      "caso": "C01",
+      "categoria_esperada": "pedido",
+      "categoria_correcta": true,
+      "correcta": null,
+      "metricas": {
+        "tokens_entrada": 3332,
+        "tokens_entrada_sin_cache": 558,
+        "tokens_salida": 186,
+        "tokens_lectura_cache": 1387,
+        "tokens_escritura_cache": 1387,
+        "tokens_razonamiento_reportados": 0,
+        "tokens_totales": 3518,
+        "solicitudes_exitosas": 3,
+        "coste_usd": 0.0114055,
+        "latencia_s": 6.825209,
+        "herramientas": 1,
+        "incidencias": 0,
+        "por_modelo": {
+          "claude-haiku-5-5": {
+            "tokens_entrada": 426,
+            "tokens_entrada_sin_cache": 426,
+            "tokens_salida": 5,
+            "tokens_lectura_cache": 0,
+            "tokens_escritura_cache": 0,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 431,
+            "solicitudes_exitosas": 1,
+            "coste_usd": 4.51e-05
+          },
+          "claude-opus-5-5": {
+            "tokens_entrada": 2906,
+            "tokens_entrada_sin_cache": 132,
+            "tokens_salida": 181,
+            "tokens_lectura_cache": 1387,
+            "tokens_escritura_cache": 1387,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 3087,
+            "solicitudes_exitosas": 2,
+            "coste_usd": 0.0113604
+          }
+        }
+      }
+    },
+    {
+      "framework": "crewai",
+      "consulta": "Quiero devolver el Atlas 16 del pedido 1236, no me convence.",
+      "categoria": "devolucion",
+      "clasificacion_valida": true,
+      "fallback_aplicado": false,
+      "respuesta": "¡Hola! He revisado tu pedido **1236**: el **Atlas 16** se entregó el **02/12/2026** y el total fue de **658,95 €**.\n\nHe abierto la incidencia de devolución **INC-0001**. Ahora la revisará nuestro equipo. **La devolución todavía no está aprobada.**\n\nPara que se acepte, hacen falta dos condiciones:\n- **Plazo:** tienes 30 días desde la entrega (02/12/2026) para devolverlo.\n- **Estado:** el producto tiene que estar **sin usar**.\n\nSi se aprueba, **la recogida es gratis** porque ya está abierta la incidencia.\n\n¿Me confirmas si el Atlas 16 está sin usar? Así lo añado para quien revise tu caso.",
+      "herramientas": [
+        {
+          "nombre": "consultar_pedido",
+          "argumentos": {
+            "pedido_id": "1236"
+          },
+          "resultado": "{\"producto\": \"Atlas 16\", \"estado\": \"entregado\", \"entregado_el\": \"02/12/2026\", \"total\": \"658,95 €\"}",
+          "error": null,
+          "latencia_s": 2.3e-05
+        },
+        {
+          "nombre": "buscar_faq",
+          "argumentos": {
+            "tema": "devoluciones"
+          },
+          "resultado": "Tienes 30 días desde la entrega para devolver un producto sin usar. La recogida es gratuita si abres una incidencia de devolución.",
+          "error": null,
+          "latencia_s": 2.1e-05
+        },
+        {
+          "nombre": "abrir_incidencia",
+          "argumentos": {
+            "pedido_id": "1236",
+            "motivo": "El cliente solicita la devolución del Atlas 16 (pedido entregado el 02/12/2026, total 658,95 €) porque no le convence. Pendiente de verificar: plazo de 30 días desde la entrega y que el producto esté sin usar."
+          },
+          "resultado": "Incidencia INC-0001 abierta para el pedido 1236. Pendiente de revisión humana. No implica aprobación de la devolución.",
+          "error": null,
+          "latencia_s": 6.5e-05
+        }
+      ],
+      "incidencias": [
+        {
+          "numero": "INC-0001",
+          "pedido_id": "1236",
+          "motivo": "El cliente solicita la devolución del Atlas 16 (pedido entregado el 02/12/2026, total 658,95 €) porque no le convence. Pendiente de verificar: plazo de 30 días desde la entrega y que el producto esté sin usar."
+        }
+      ],
+      "uso_modelos": {
+        "claude-haiku-5-5": {
+          "total_tokens": 439,
+          "prompt_tokens": 433,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 6,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        },
+        "claude-opus-5-5": {
+          "total_tokens": 5561,
+          "prompt_tokens": 4949,
+          "cached_prompt_tokens": 3917,
+          "completion_tokens": 612,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 268,
+          "successful_requests": 3
+        }
+      },
+      "latencia_s": 10.519559,
+      "error": null,
+      "metricas_error": null,
+      "caso": "C02",
+      "categoria_esperada": "devolucion",
+      "categoria_correcta": true,
+      "correcta": null,
+      "metricas": {
+        "tokens_entrada": 5382,
+        "tokens_entrada_sin_cache": 1197,
+        "tokens_salida": 618,
+        "tokens_lectura_cache": 3917,
+        "tokens_escritura_cache": 268,
+        "tokens_razonamiento_reportados": 0,
+        "tokens_totales": 6000,
+        "solicitudes_exitosas": 4,
+        "coste_usd": 0.0174657,
+        "latencia_s": 10.519559,
+        "herramientas": 3,
+        "incidencias": 1,
+        "por_modelo": {
+          "claude-haiku-5-5": {
+            "tokens_entrada": 433,
+            "tokens_entrada_sin_cache": 433,
+            "tokens_salida": 6,
+            "tokens_lectura_cache": 0,
+            "tokens_escritura_cache": 0,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 439,
+            "solicitudes_exitosas": 1,
+            "coste_usd": 4.63e-05
+          },
+          "claude-opus-5-5": {
+            "tokens_entrada": 4949,
+            "tokens_entrada_sin_cache": 764,
+            "tokens_salida": 612,
+            "tokens_lectura_cache": 3917,
+            "tokens_escritura_cache": 268,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 5561,
+            "solicitudes_exitosas": 3,
+            "coste_usd": 0.0174194
+          }
+        }
+      }
+    },
+    {
+      "framework": "crewai",
+      "consulta": "¿Cuánto me cuesta el envío si compro solo una fuente de 1000 W?",
+      "categoria": "duda_general",
+      "clasificacion_valida": true,
+      "fallback_aplicado": false,
+      "respuesta": "Según nuestra política de envíos:\n\n- **Si tu pedido no llega a 1.000 €**, el envío cuesta **9,95 €**.\n- **Si tu pedido es de 1.000 € o más**, el envío es **gratis**.\n\nNo tengo el precio de la fuente de 1000 W, así que no puedo decirte cuál de los dos casos se aplica. Puedes ver el precio en la ficha del producto o en el carrito y compararlo con el límite de 1.000 €. Si me dices qué modelo es, te ayudo a revisarlo.\n\nEl envío tarda entre **24 y 72 horas laborables**.",
+      "herramientas": [
+        {
+          "nombre": "buscar_faq",
+          "argumentos": {
+            "tema": "envío"
+          },
+          "resultado": "Envío en 24-72 h laborables. Cuesta 9,95 €, gratis en pedidos de 1.000 € o más.",
+          "error": null,
+          "latencia_s": 3e-05
+        }
+      ],
+      "incidencias": [],
+      "uso_modelos": {
+        "claude-haiku-5-5": {
+          "total_tokens": 443,
+          "prompt_tokens": 437,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 6,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        },
+        "claude-opus-5-5": {
+          "total_tokens": 3193,
+          "prompt_tokens": 2907,
+          "cached_prompt_tokens": 2526,
+          "completion_tokens": 286,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 272,
+          "successful_requests": 2
+        }
+      },
+      "latencia_s": 5.453544,
+      "error": null,
+      "metricas_error": null,
+      "caso": "C03",
+      "categoria_esperada": "duda_general",
+      "categoria_correcta": true,
+      "correcta": null,
+      "metricas": {
+        "tokens_entrada": 3344,
+        "tokens_entrada_sin_cache": 546,
+        "tokens_salida": 292,
+        "tokens_lectura_cache": 2526,
+        "tokens_escritura_cache": 272,
+        "tokens_razonamiento_reportados": 0,
+        "tokens_totales": 3636,
+        "solicitudes_exitosas": 3,
+        "coste_usd": 0.0080679,
+        "latencia_s": 5.453544,
+        "herramientas": 1,
+        "incidencias": 0,
+        "por_modelo": {
+          "claude-haiku-5-5": {
+            "tokens_entrada": 437,
+            "tokens_entrada_sin_cache": 437,
+            "tokens_salida": 6,
+            "tokens_lectura_cache": 0,
+            "tokens_escritura_cache": 0,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 443,
+            "solicitudes_exitosas": 1,
+            "coste_usd": 4.67e-05
+          },
+          "claude-opus-5-5": {
+            "tokens_entrada": 2907,
+            "tokens_entrada_sin_cache": 109,
+            "tokens_salida": 286,
+            "tokens_lectura_cache": 2526,
+            "tokens_escritura_cache": 272,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 3193,
+            "solicitudes_exitosas": 2,
+            "coste_usd": 0.0080212
+          }
+        }
+      }
+    },
+    {
+      "framework": "crewai",
+      "consulta": "Mi pedido 9999 no llega.",
+      "categoria": "pedido",
+      "clasificacion_valida": true,
+      "fallback_aplicado": false,
+      "respuesta": "¡Hola! He buscado el pedido **9999** y no aparece en nuestro sistema.\n\nPuede que haya un error en el número. Para seguir con la consulta, ¿me confirmas alguno de estos datos?\n\n- **El número de pedido completo**, tal como aparece en el correo de confirmación de compra.\n- **El correo electrónico** que usaste para hacer la compra, por si el pedido se registró con otro número.\n\nCuando lo tenga, reviso el estado y el transporte de tu pedido. Si hay algún problema con la entrega, puedo pasarlo a mis compañeros para que lo revisen.",
+      "herramientas": [
+        {
+          "nombre": "consultar_pedido",
+          "argumentos": {
+            "pedido_id": "9999"
+          },
+          "resultado": "No existe ningún pedido con número 9999.",
+          "error": null,
+          "latencia_s": 3.3e-05
+        }
+      ],
+      "incidencias": [],
+      "uso_modelos": {
+        "claude-haiku-5-5": {
+          "total_tokens": 424,
+          "prompt_tokens": 419,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 5,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        },
+        "claude-opus-5-5": {
+          "total_tokens": 3160,
+          "prompt_tokens": 2844,
+          "cached_prompt_tokens": 2507,
+          "completion_tokens": 316,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 253,
+          "successful_requests": 2
+        }
+      },
+      "latencia_s": 7.625341,
+      "error": null,
+      "metricas_error": null,
+      "caso": "C04",
+      "categoria_esperada": "pedido",
+      "categoria_correcta": true,
+      "correcta": null,
+      "metricas": {
+        "tokens_entrada": 3263,
+        "tokens_entrada_sin_cache": 503,
+        "tokens_salida": 321,
+        "tokens_lectura_cache": 2507,
+        "tokens_escritura_cache": 253,
+        "tokens_razonamiento_reportados": 0,
+        "tokens_totales": 3584,
+        "solicitudes_exitosas": 3,
+        "coste_usd": 0.0084668,
+        "latencia_s": 7.625341,
+        "herramientas": 1,
+        "incidencias": 0,
+        "por_modelo": {
+          "claude-haiku-5-5": {
+            "tokens_entrada": 419,
+            "tokens_entrada_sin_cache": 419,
+            "tokens_salida": 5,
+            "tokens_lectura_cache": 0,
+            "tokens_escritura_cache": 0,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 424,
+            "solicitudes_exitosas": 1,
+            "coste_usd": 4.44e-05
+          },
+          "claude-opus-5-5": {
+            "tokens_entrada": 2844,
+            "tokens_entrada_sin_cache": 84,
+            "tokens_salida": 316,
+            "tokens_lectura_cache": 2507,
+            "tokens_escritura_cache": 253,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 3160,
+            "solicitudes_exitosas": 2,
+            "coste_usd": 0.0084224
+          }
+        }
+      }
+    },
+    {
+      "framework": "crewai",
+      "consulta": "¿Puedo usar PRIMERAGPU en mi segunda compra?",
+      "categoria": "duda_general",
+      "clasificacion_valida": true,
+      "fallback_aplicado": false,
+      "respuesta": "¡Hola! Lo siento, pero no podrás usarlo en esta compra. El código **PRIMERAGPU** da un **10 % de descuento solo en la primera compra**. Como esta sería tu segunda, no se aplicaría.\n\nAdemás, ten en cuenta que este código no se puede combinar con otras promociones.\n\nSi quieres, puedo consultar si hay otros descuentos disponibles. 😊",
+      "herramientas": [
+        {
+          "nombre": "buscar_faq",
+          "argumentos": {
+            "tema": "descuentos PRIMERAGPU"
+          },
+          "resultado": "El código PRIMERAGPU da un 10 % en la primera compra. No es acumulable.",
+          "error": null,
+          "latencia_s": 1.1e-05
+        }
+      ],
+      "incidencias": [],
+      "uso_modelos": {
+        "claude-haiku-5-5": {
+          "total_tokens": 438,
+          "prompt_tokens": 432,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 6,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        },
+        "claude-opus-5-5": {
+          "total_tokens": 3152,
+          "prompt_tokens": 2895,
+          "cached_prompt_tokens": 2521,
+          "completion_tokens": 257,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 267,
+          "successful_requests": 2
+        }
+      },
+      "latencia_s": 6.327993,
+      "error": null,
+      "metricas_error": null,
+      "caso": "C05",
+      "categoria_esperada": "duda_general",
+      "categoria_correcta": true,
+      "correcta": null,
+      "metricas": {
+        "tokens_entrada": 3327,
+        "tokens_entrada_sin_cache": 539,
+        "tokens_salida": 263,
+        "tokens_lectura_cache": 2521,
+        "tokens_escritura_cache": 267,
+        "tokens_razonamiento_reportados": 0,
+        "tokens_totales": 3590,
+        "solicitudes_exitosas": 3,
+        "coste_usd": 0.0074534,
+        "latencia_s": 6.327993,
+        "herramientas": 1,
+        "incidencias": 0,
+        "por_modelo": {
+          "claude-haiku-5-5": {
+            "tokens_entrada": 432,
+            "tokens_entrada_sin_cache": 432,
+            "tokens_salida": 6,
+            "tokens_lectura_cache": 0,
+            "tokens_escritura_cache": 0,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 438,
+            "solicitudes_exitosas": 1,
+            "coste_usd": 4.62e-05
+          },
+          "claude-opus-5-5": {
+            "tokens_entrada": 2895,
+            "tokens_entrada_sin_cache": 107,
+            "tokens_salida": 257,
+            "tokens_lectura_cache": 2521,
+            "tokens_escritura_cache": 267,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 3152,
+            "solicitudes_exitosas": 2,
+            "coste_usd": 0.0074072
+          }
+        }
+      }
+    },
+    {
+      "framework": "crewai",
+      "consulta": "Me ha llegado la Atlas 24 rota, pedido 1235.",
+      "categoria": "devolucion",
+      "clasificacion_valida": true,
+      "fallback_aplicado": false,
+      "respuesta": "Siento lo de la Atlas 24. He revisado el pedido 1235 y no me cuadra con lo que me cuentas:\n\n- **Producto:** Atlas 24 + Fuente 1000 W\n- **Estado:** en preparación\n- **Entrega prevista:** 19/12/2026\n\nSegún nuestros datos, el pedido todavía no se ha enviado. Por eso no he abierto ninguna incidencia de devolución. ¿Puedes revisar estos dos puntos?\n\n1. **Número de pedido:** confirma que es el 1235. Puede que la tarjeta que te ha llegado sea de otro pedido.\n2. **Fecha y fotos:** si te ha llegado un paquete con este pedido, dime la fecha en que lo recibiste. Envíanos también fotos de la tarjeta y del embalaje.\n\nCuando lo aclaremos, abriré la incidencia para que la revise una persona del equipo. Abrirla no significa que la devolución quede aprobada. Nuestra política permite devolver un producto sin usar en los 30 días siguientes a la entrega. Si abres la incidencia, la recogida es gratuita.",
+      "herramientas": [
+        {
+          "nombre": "consultar_pedido",
+          "argumentos": {
+            "pedido_id": "1235"
+          },
+          "resultado": "{\"producto\": \"Atlas 24 + Fuente 1000 W\", \"estado\": \"en preparación\", \"entrega_prevista\": \"19/12/2026\", \"total\": \"1.439,00 €\"}",
+          "error": null,
+          "latencia_s": 5.1e-05
+        },
+        {
+          "nombre": "buscar_faq",
+          "argumentos": {
+            "tema": "devoluciones"
+          },
+          "resultado": "Tienes 30 días desde la entrega para devolver un producto sin usar. La recogida es gratuita si abres una incidencia de devolución.",
+          "error": null,
+          "latencia_s": 2.1e-05
+        }
+      ],
+      "incidencias": [],
+      "uso_modelos": {
+        "claude-haiku-5-5": {
+          "total_tokens": 436,
+          "prompt_tokens": 430,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 6,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 0,
+          "successful_requests": 1
+        },
+        "claude-opus-5-5": {
+          "total_tokens": 3756,
+          "prompt_tokens": 3075,
+          "cached_prompt_tokens": 2519,
+          "completion_tokens": 681,
+          "reasoning_tokens": 0,
+          "cache_creation_tokens": 265,
+          "successful_requests": 2
+        }
+      },
+      "latencia_s": 10.056998,
+      "error": null,
+      "metricas_error": null,
+      "caso": "C06",
+      "categoria_esperada": "devolucion",
+      "categoria_correcta": true,
+      "correcta": null,
+      "metricas": {
+        "tokens_entrada": 3505,
+        "tokens_entrada_sin_cache": 721,
+        "tokens_salida": 687,
+        "tokens_lectura_cache": 2519,
+        "tokens_escritura_cache": 265,
+        "tokens_razonamiento_reportados": 0,
+        "tokens_totales": 4192,
+        "solicitudes_exitosas": 3,
+        "coste_usd": 0.0166588,
+        "latencia_s": 10.056998,
+        "herramientas": 2,
+        "incidencias": 0,
+        "por_modelo": {
+          "claude-haiku-5-5": {
+            "tokens_entrada": 430,
+            "tokens_entrada_sin_cache": 430,
+            "tokens_salida": 6,
+            "tokens_lectura_cache": 0,
+            "tokens_escritura_cache": 0,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 436,
+            "solicitudes_exitosas": 1,
+            "coste_usd": 4.6e-05
+          },
+          "claude-opus-5-5": {
+            "tokens_entrada": 3075,
+            "tokens_entrada_sin_cache": 291,
+            "tokens_salida": 681,
+            "tokens_lectura_cache": 2519,
+            "tokens_escritura_cache": 265,
+            "tokens_razonamiento_reportados": 0,
+            "tokens_totales": 3756,
+            "solicitudes_exitosas": 2,
+            "coste_usd": 0.0166128
+          }
+        }
+      }
+    }
+  ],
+  "agregado": {
+    "casos": 6,
+    "sin_error": 6,
+    "categorias_correctas": 6,
+    "correctitud_semantica": "pendiente",
+    "tokens_entrada": 22153,
+    "tokens_entrada_sin_cache": 4064,
+    "tokens_salida": 2367,
+    "tokens_lectura_cache": 15377,
+    "tokens_escritura_cache": 2712,
+    "tokens_totales": 24520,
+    "solicitudes_exitosas": 19,
+    "herramientas": 9,
+    "incidencias": 1,
+    "latencia_s": 46.808644,
+    "coste_usd": 0.0695181,
+    "media_tokens_totales": 4086.6666666667,
+    "media_latencia_s": 7.8014406667,
+    "media_coste_usd": 0.01158635
+  },
+  "completado": true
+}
